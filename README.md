@@ -22,8 +22,8 @@ effort that implement it.
 | Command | Spec & plan run on | Use for |
 |---|---|---|
 | `/alfy-prompting:medium <task>` | Opus 5.5, `medium` effort | everyday tasks |
-| `/alfy-prompting:xhigh <task>` | Opus 5.5, `xhigh` effort | hard or high-stakes tasks |
-| `/alfy-prompting:max <task>` | Opus 5.5, `max` effort | the hardest, highest-stakes tasks |
+| `/alfy-prompting:xhigh-hard <task>` | Opus 5.5, `xhigh` effort | hard or high-stakes tasks |
+| `/alfy-prompting:max-hardest <task>` | Opus 5.5, `max` effort | the hardest, highest-stakes tasks |
 
 The effort above applies only to the spec and plan. Implementation runs at whatever you pick in the
 handoff.
