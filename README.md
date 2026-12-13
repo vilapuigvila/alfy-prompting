@@ -1,0 +1,77 @@
+# spec-plan-brief
+
+A Claude Code plugin for technical work in any code repository: a spec interview, then a spec, then
+a plan, then implementation — with you approving the spec and the plan, and picking the model and
+effort that implement it.
+
+## What it does
+
+1. **Research first.** Reads the repo — `CLAUDE.md`, README, build/test/lint setup, the code
+   involved, recent history — before asking you anything.
+2. **Shows a four-block table** — the job, the why, the guardrails, the exit criteria — pre-filled
+   as far as research got, with gaps marked.
+3. **Interviews you on the gaps only**, one question at a time (zero questions is fine).
+4. **Writes `specs/<feature-slug>/spec.md`** and asks you to approve it.
+5. **Writes `specs/<feature-slug>/plan.md`** with a checklist and asks you to approve it.
+6. **Recommends a model and effort** for implementation, then runs your pick — inline, or as one
+   subagent.
+7. **Reports** one pass/fail line per exit criterion, then did / found / needs you.
+
+## Commands
+
+| Command | Spec & plan run on | Use for |
+|---|---|---|
+| `/spec-plan-brief:medium <task>` | Opus 5.5, `medium` effort | everyday tasks |
+| `/spec-plan-brief:xhigh <task>` | Opus 5.5, `xhigh` effort | hard or high-stakes tasks |
+| `/spec-plan-brief:max <task>` | Opus 5.5, `max` effort | the hardest, highest-stakes tasks |
+
+The effort above applies only to the spec and plan. Implementation runs at whatever you pick in the
+handoff.
+
+**Fast path:** if you already know all four blocks, pass them and the interview shrinks to the real
+gaps:
+
+```
+/spec-plan-brief:medium job: unknown order ids return 404, not 500 / why: mobile client crashes on 500 / g.r: only api/orders/ / e.c: npm test -- orders passes, lint clean on touched files
+```
+
+## Install
+
+From GitHub:
+
+```
+/plugin marketplace add vilapuigvila/alfy-prompting
+/plugin install spec-plan-brief@spec-plan-brief
+```
+
+Or, to try it locally: `/plugin marketplace add /path/to/spec-plan-brief`.
+
+## Requirements and assumptions
+
+- **Claude Code, interactive.** Every question goes through `AskUserQuestion`, so it does not work in
+  non-interactive runs (`claude -p`, CI).
+- **Claude 5 models.** The commands pin `claude-opus-5-5` in their frontmatter, and the handoff
+  offers Sonnet 5.5, Opus 5.5, Fable 5.2 and Haiku 5.5. If your plan or provider (Bedrock, Vertex, a
+  team policy) uses other model IDs, edit `model:` in `commands/*.md`.
+- **Your project's `CLAUDE.md` is the source of environment rules** — how to build, which test
+  command to run, which simulator/container/database to use. The plugin carries none of that; put
+  it in the project.
+
+## Files it creates
+
+`specs/<feature-slug>/spec.md` and `plan.md` in your repo. They are kept when the job isn't done
+(the plan's checklist is where the next run resumes) and deleted only if you say so at the end.
+Decide whether your team commits them or adds `specs/` to `.gitignore`.
+
+## Customizing
+
+- `docs/workflow.md` — every phase. The section *What this command deliberately does not do*
+  explains omissions that are on purpose; read it before adding steps.
+- `docs/model-effort.md` — the table that picks a model and effort. Update it when models or
+  prices change.
+- Default guardrails (no public API/schema changes, no new dependencies, no writes to shared data,
+  no secrets) are in Phase 2 of `workflow.md`.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
