@@ -1,11 +1,11 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "spec-plan-brief",
-  "description": "Spec & plan workflow for Claude Code",
+  "name": "alfy-prompting",
+  "description": "Prompting and workflow plugins for Claude Code",
   "owner": { "name": "alfy-prompting" },
   "plugins": [
     {
-      "name": "spec-plan-brief",
+      "name": "alfy-prompting",
       "description": "Spec interview → spec.md → plan.md → implement, for technical work in any code repository.",
       "source": "./"
     }

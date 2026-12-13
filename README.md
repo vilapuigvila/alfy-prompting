@@ -41,7 +41,7 @@ From GitHub:
 
 ```
 /plugin marketplace add vilapuigvila/alfy-prompting
-/plugin install spec-plan-brief@spec-plan-brief
+/plugin install spec-plan-brief@alfy-prompting
 ```
 
 Or, to try it locally: `/plugin marketplace add /path/to/spec-plan-brief`.
