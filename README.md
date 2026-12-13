@@ -1,4 +1,4 @@
-# spec-plan-brief
+# alfy-prompting
 
 A Claude Code plugin for technical work in any code repository: a spec interview, then a spec, then
 a plan, then implementation — with you approving the spec and the plan, and picking the model and
@@ -21,9 +21,9 @@ effort that implement it.
 
 | Command | Spec & plan run on | Use for |
 |---|---|---|
-| `/spec-plan-brief:medium <task>` | Opus 5.5, `medium` effort | everyday tasks |
-| `/spec-plan-brief:xhigh <task>` | Opus 5.5, `xhigh` effort | hard or high-stakes tasks |
-| `/spec-plan-brief:max <task>` | Opus 5.5, `max` effort | the hardest, highest-stakes tasks |
+| `/alfy-prompting:medium <task>` | Opus 5.5, `medium` effort | everyday tasks |
+| `/alfy-prompting:xhigh <task>` | Opus 5.5, `xhigh` effort | hard or high-stakes tasks |
+| `/alfy-prompting:max <task>` | Opus 5.5, `max` effort | the hardest, highest-stakes tasks |
 
 The effort above applies only to the spec and plan. Implementation runs at whatever you pick in the
 handoff.
@@ -32,7 +32,7 @@ handoff.
 gaps:
 
 ```
-/spec-plan-brief:medium job: unknown order ids return 404, not 500 / why: mobile client crashes on 500 / g.r: only api/orders/ / e.c: npm test -- orders passes, lint clean on touched files
+/alfy-prompting:medium job: unknown order ids return 404, not 500 / why: mobile client crashes on 500 / g.r: only api/orders/ / e.c: npm test -- orders passes, lint clean on touched files
 ```
 
 ## Install
@@ -41,10 +41,10 @@ From GitHub:
 
 ```
 /plugin marketplace add vilapuigvila/alfy-prompting
-/plugin install spec-plan-brief@alfy-prompting
+/plugin install alfy-prompting@alfy-prompting
 ```
 
-Or, to try it locally: `/plugin marketplace add /path/to/spec-plan-brief`.
+Or, to try it locally: `/plugin marketplace add /path/to/alfy-prompting`.
 
 ## Requirements and assumptions
 

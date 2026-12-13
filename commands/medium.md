@@ -8,4 +8,4 @@ description: "Spec interview → spec.md → plan.md → implement, for technica
 
 **Read `${CLAUDE_PLUGIN_ROOT}/docs/workflow.md` now and follow it.** It defines every phase of this command; the task is whatever I passed as the argument: $ARGUMENTS
 
-If that path wasn't filled in (it still starts with `${`, or the file doesn't exist), Glob for `**/spec-plan-brief/**/docs/workflow.md` under `~/.claude/plugins` and use the newest match. `model-effort.md` sits next to it.
+If that path wasn't filled in (it still starts with `${`, or the file doesn't exist), Glob for `**/alfy-prompting/**/docs/workflow.md` under `~/.claude/plugins` and use the newest match. `model-effort.md` sits next to it.

@@ -1,5 +1,5 @@
 {
-  "name": "spec-plan-brief",
+  "name": "alfy-prompting",
   "description": "Spec interview → spec.md → plan.md → implement, for technical work in any code repository. Research first, interview only the gaps, then hand off to the model and effort you pick.",
   "version": "1.0.0",
   "author": { "name": "alfy-prompting" },

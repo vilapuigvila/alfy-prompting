@@ -7,7 +7,7 @@
   },
   "plugins": [
     {
-      "name": "spec-plan-brief",
+      "name": "alfy-prompting",
       "description": "Spec interview → spec.md → plan.md → implement, for technical work in any code repository.",
       "source": "./"
     }
