@@ -2,6 +2,7 @@
 model: claude-opus-5-5
 effort: medium
 argument-hint: "<task>"
+disable-model-invocation: true
 description: "Spec interview → spec.md → plan.md → implement, for technical work in a code repo. Spec and plan on Opus 5.5 at medium effort (everyday tasks); implementation at the model and effort you pick. Research first, interview only the gaps, spec built on job / why / guardrails / exit criteria, plain did/found/needs-you report."
 ---
 # Spec & plan — medium effort

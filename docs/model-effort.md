@@ -88,11 +88,15 @@ The user may pick any model and effort, not only the recommendation. Whatever th
 
 ## Step D — Run the pick
 
-- **Same model as the session running the command, and the same effort as its frontmatter** → implement
-  inline. No subagent.
+- **Same model and effort as your own current ones** (as your session reports them — not the
+  frontmatter's pin, which may not have applied) → implement inline. No subagent.
 - **Anything else** → one `Agent` call with `subagent_type: general-purpose`, `model` set to `sonnet`,
-  `opus`, `fable` or `haiku`, and `effort` set to the pick. Use `run_in_background: true` only for
-  Haiku; `false` for the others, so the work streams into the conversation and the user can redirect
-  it. If the alias would resolve to an older generation than the one picked, say so before starting.
+  `opus`, `fable` or `haiku`, and `effort` set to the pick. If the alias would resolve to an
+  older generation than the one picked, say so before starting.
+- **Launching the one implementer.** If you can wait for it, wait. If it runs in the background (the
+  default in interactive and desktop sessions), tell me in one line that it's running (progress:
+  `/tasks`), end the turn, and do Phase 5 when its completion notice arrives. Send my mid-run
+  follow-ups to it with `SendMessage`. Don't rely on a `run_in_background` parameter: the `Agent` tool
+  may not have one.
 - The subagent starts cold. Its prompt carries the document paths, the effort, the command's scope and
   report rules, and says the effort in words too (the `Agent` call takes `effort`; the prompt repeats it).

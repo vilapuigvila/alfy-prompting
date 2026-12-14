@@ -28,6 +28,10 @@ effort that implement it.
 The effort above applies only to the spec and plan. Implementation runs at whatever you pick in the
 handoff.
 
+The commands are slash-only (`disable-model-invocation: true`): Claude won't start them on its own.
+Type the command first in your message and attach files after it — a command placed after an
+`@file` is only hinted to Claude, so its pinned model and effort may not apply.
+
 **Fast path:** if you already know all four blocks, pass them and the interview shrinks to the real
 gaps:
 
@@ -50,6 +54,10 @@ Or, to try it locally: `/plugin marketplace add /path/to/alfy-prompting`.
 
 - **Claude Code, interactive.** Every question goes through `AskUserQuestion`, so it does not work in
   non-interactive runs (`claude -p`, CI).
+- **Implementation subagents run in the background by default** in interactive and desktop sessions;
+  the report arrives when they finish (progress: `/tasks`). To make Claude wait instead, set
+  `CLAUDE_CODE_FORK_SUBAGENT=0` in `settings.json` (it turns fork mode off everywhere) and ask it to
+  wait.
 - **Claude 5 models.** The commands pin `claude-opus-5-5` in their frontmatter, and the handoff
   offers Sonnet 5.5, Opus 5.5, Fable 5.2 and Haiku 5.5. If your plan or provider (Bedrock, Vertex, a
   team policy) uses other model IDs, edit `model:` in `commands/*.md`.
@@ -61,6 +69,9 @@ Or, to try it locally: `/plugin marketplace add /path/to/alfy-prompting`.
 
 `specs/<feature-slug>/spec.md` and `plan.md` in your repo. They are kept when the job isn't done
 (the plan's checklist is where the next run resumes) and deleted only if you say so at the end.
+Whoever implements appends a "Decisions" section to `plan.md` — each non-obvious choice with a
+one-line reason, plus "Stopped at: <step> — <reason>" if the run stops early — so follow-up
+questions and later sessions can use it. Deleting the folder deletes that log.
 Decide whether your team commits them or adds `specs/` to `.gitignore`.
 
 ## Customizing

@@ -7,8 +7,11 @@ guardrails, checkable exit criteria) plus non-goals, decisions and open question
 reporting.
 
 You are running on whichever model is active right now — that is the "current model" in Phase 4.
-The command's frontmatter `model` and `effort` apply only to the invoking turn. The model can't be
-switched mid-run, so a different tier means an `Agent` subagent with a `model` override.
+The command's frontmatter `model` and `effort` apply only to the invoking turn, and only if the
+command was typed at the very start of the message (after an `@file` it is only hinted to you, and
+the pin may not apply). If your own model or effort differs from the pin, say so in one line first.
+The model can't be switched mid-run, so a different tier means an `Agent` subagent with a `model`
+override.
 
 **Keep the whole run inside the invoking turn.** Every question to me — the Phase 1 interview,
 blocker resolution, revision requests, the reviews and the implementer pick — goes through the
@@ -16,7 +19,8 @@ blocker resolution, revision requests, the reviews and the implementer pick — 
 turn runs on my session's default model and effort, not this command's. For an open question, give
 two or three likely answers as options; I can type anything else under "Other". If the turn ends
 anyway (I interrupt, or I reply in chat), note that the frontmatter model and effort no longer
-hold — Phase 4 needs to know.
+hold — Phase 4 needs to know. One planned exception: a background implementer (Phase 4) — Phase 5
+then runs in a later turn, when its completion notice arrives.
 
 ## Fast path — all four blocks already given
 
@@ -180,9 +184,9 @@ Then run the pick as its Step D says:
 
 - **Same model and effort as what is running right now** → implement inline. No subagent. Read
   `spec.md` and `plan.md`, execute phase-by-phase, tick the checklist as you go. "Running right now"
-  is the frontmatter's model and effort only if the whole run stayed in the invoking turn. If a turn
-  ended along the way, the session's own model and effort apply instead: use your own model ID, and
-  if you can't be sure of the effort, treat the pick as different and use a subagent.
+  is your own model ID and effort as your session reports them — not the frontmatter's pin, which
+  holds only if the command came first in the message and the whole run stayed in the invoking
+  turn. If you can't be sure of the effort, treat the pick as different and use a subagent.
 - **Anything else** → one `Agent` call with `subagent_type: general-purpose`, `model` set to the pick
   and `effort` set to the pick, as Step D describes.
 
@@ -192,22 +196,33 @@ needs. The `Agent` call takes `effort`, and the prompt repeats it:
 > AUTO MODE. Work at `<effort>` effort (the one picked in Phase 4): don't over-deliberate routine
 > decisions. Read `specs/<feature-slug>/spec.md` and `specs/<feature-slug>/plan.md`, then execute
 > the plan phase-by-phase in order, working to the spec's exit criteria and within its guardrails.
-> Tick the plan's checklist as you go. Do NOT ask for confirmation. Follow the project's
-> `CLAUDE.md` for how and where to build, run tests and use any device, simulator, container or
-> environment. If you'd have to break an established codebase pattern, stop and report that instead
-> of doing it. If an exit criterion fails, report the job as not done — don't reinterpret the
-> criterion to make it pass. At the end, report as Phase 5 describes: one pass/fail line per exit
-> criterion, then did / found / needs you.
+> Tick the plan's checklist as you go. You can't ask questions: make routine judgment calls
+> yourself. Follow the project's `CLAUDE.md` for how and where to build, run tests and use any
+> device, simulator, container or environment. If an action not covered by CLAUDE.md would touch
+> shared state (shared database, deployed environment, real device), don't do it: skip that step,
+> finish everything that doesn't depend on it, and list it under Needs you. If you'd have to break an
+> established codebase pattern, stop and report that instead of doing it. If an exit criterion fails,
+> report the job as not done — don't reinterpret the criterion to make it pass. Before the report,
+> append a "Decisions" section to plan.md: each non-obvious choice with a one-line reason, and any
+> deviation from the plan; if you stop before done, add "Stopped at: <step> — <reason>". At the end,
+> report as Phase 5 describes: one pass/fail line per exit criterion, each with the command you ran
+> and the key line of its output, then did / found / needs you.
 
-If I send a follow-up mid-run, fold it into the work in progress rather than restarting.
+If I send a follow-up mid-run, fold it into the work in progress rather than restarting (for a
+background implementer, send it on with `SendMessage`).
 
-Every few calls, give me a one-line update on where things stand.
+When you implement inline, every few calls give me a one-line update on where things stand.
+
+**Decisions log.** Inline or subagent, whoever implements appends a "Decisions" section to
+`plan.md` before the report: each non-obvious choice with a one-line reason, and any deviation from
+the plan. If the run stops before done, add "Stopped at: <step> — <reason>" — the checklist says
+where, not why.
 
 **Fan out — inline runs only.** The "one `Agent` call" above is the handoff: a non-inline pick gets
 exactly one implementer subagent, and that subagent works alone (its prompt doesn't fan out). When
 you implement inline and the work splits into independent pieces — an audit across modules, a
 migration touching many files — you may give each piece its own subagent, on the current model and
-effort. When a subagent reports back, check its evidence before you accept it. Don't fan out
+effort. Phase 5 says how to check what they report. Don't fan out
 anything finishable in a handful of tool calls, and never spawn a subagent to check or verify your
 own work.
 
@@ -230,6 +245,11 @@ database, a deployed environment, a real device someone else may be using — as
 
 ## Phase 5 — Report
 
+If a subagent did the work (the implementer or a fan-out piece), check its report before you
+accept it: each exit-criterion line must name the command it ran and the key line of its output, and
+the changed files must match `git diff --stat`. Read, don't re-run. After a background run this
+check happens in the later turn, on whatever model that turn runs.
+
 Say where the result is, then:
 
 1. **One line per exit criterion** — pass or fail, with the evidence: *"`npm test -- orders`: 48
@@ -246,8 +266,10 @@ Nothing more — no recap of the spec, no summary of the summary.
 Never delete `specs/<feature-slug>/` on your own.
 
 - **Not done** (any exit criterion failed, or work stopped early) → keep `spec.md` and `plan.md`
-  as they are: the ticked checklist is where the next run resumes. Say so in the report.
-- **Done** → ask with `AskUserQuestion` (header `Cleanup`): "Delete `specs/<feature-slug>/`?" with
+  as they are: the ticked checklist and the Decisions log (with its "Stopped at" line) are where the
+  next run resumes. Say so in the report.
+- **Done** → ask with `AskUserQuestion` (header `Cleanup`): "Delete `specs/<feature-slug>/`? plan.md holds
+  the Decisions log — keep it if you expect follow-ups." with
   options "Keep them" and "Delete them". On "Delete them", delete `spec.md` and `plan.md`, then
   remove the folder if nothing else is left in it.
 
