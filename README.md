@@ -29,8 +29,9 @@ The effort above applies only to the spec and plan. Implementation runs at whate
 handoff.
 
 The commands are slash-only (`disable-model-invocation: true`): Claude won't start them on its own.
-Type the command first in your message and attach files after it — a command placed after an
-`@file` is only hinted to Claude, so its pinned model and effort may not apply.
+Type the command first in your message and attach files after it. Because the commands are
+slash-only, one typed after an `@file` or other text is not run at all: Claude is never told it is
+a skill.
 
 **Fast path:** if you already know all four blocks, pass them and the interview shrinks to the real
 gaps:

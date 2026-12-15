@@ -8,10 +8,9 @@ reporting.
 
 You are running on whichever model is active right now — that is the "current model" in Phase 4.
 The command's frontmatter `model` and `effort` apply only to the invoking turn, and only if the
-command was typed at the very start of the message (after an `@file` it is only hinted to you, and
-the pin may not apply). If your own model or effort differs from the pin, say so in one line first.
-The model can't be switched mid-run, so a different tier means an `Agent` subagent with a `model`
-override.
+command was typed at the very start of the message. If your own model or effort differs from the
+pin, say so in one line first. The model can't be switched mid-run, so a different tier means an
+`Agent` subagent with a `model` override.
 
 **Keep the whole run inside the invoking turn.** Every question to me — the Phase 1 interview,
 blocker resolution, revision requests, the reviews and the implementer pick — goes through the
