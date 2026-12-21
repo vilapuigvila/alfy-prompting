@@ -84,13 +84,17 @@ Ask with `AskUserQuestion`, both questions in one call:
 
 Not offered: `max` (almost never worth it; the user can type it under "Other").
 
-The user may pick any model and effort, not only the recommendation. Whatever they pick is what runs.
+The user may pick any model and effort, not only the recommendation. The model they pick is what
+runs. The effort they pick applies when the work goes to a subagent; inline work runs at the
+session's current effort (Step D).
 
 ## Step D — Run the pick
 
-- **Same model and effort as your own current ones** (as your session reports them — not the
-  frontmatter's pin, which may not have applied) → implement inline. No subagent.
-- **Anything else** → one `Agent` call with `subagent_type: general-purpose`, `model` set to `sonnet`,
+- **Same model as your own current one** (as your session reports it — not the frontmatter's pin,
+  which may not have applied) → implement inline, even if the effort differs. No subagent. Run
+  `echo $CLAUDE_EFFORT` to get your current effort; if it differs from the pick, or comes back empty,
+  say so in one line.
+- **A different model** → one `Agent` call with `subagent_type: general-purpose`, `model` set to `sonnet`,
   `opus`, `fable` or `haiku`, and `effort` set to the pick. If the alias would resolve to an
   older generation than the one picked, say so before starting.
 - **Launching the one implementer.** If you can wait for it, wait. If it runs in the background (the

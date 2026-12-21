@@ -21,6 +21,14 @@ anyway (I interrupt, or I reply in chat), note that the frontmatter model and ef
 hold — Phase 4 needs to know. One planned exception: a background implementer (Phase 4) — Phase 5
 then runs in a later turn, when its completion notice arrives.
 
+## No-edit jobs — questions, reviews, investigations
+
+If the job is a question, a review or an investigation, or the guardrails forbid edits, write no
+files (no `spec.md`, no `plan.md`) and skip Phases 2–4 and Cleanup. Research as in Phase 0, ask only
+about genuine gaps, then report as Phase 5 describes, against the exit criteria I gave or the ones
+you inferred. Mark anything you couldn't confirm and say where you looked. If the findings call for
+changes, propose them in the report; don't make them. This route wins over the fast path below.
+
 ## Fast path — all four blocks already given
 
 If my invocation already carries all four blocks — the job, the why, the guardrails and the exit
@@ -142,11 +150,14 @@ Non-blockers carry forward untouched.
 ## Phase 3 — Planning
 
 Using the confirmed decisions in `spec.md` (blockers now resolved), produce
-`specs/<feature-slug>/plan.md`. Make it extremely concise — sacrifice grammar for the sake of
-concision. Include:
+`specs/<feature-slug>/plan.md`. Keep it concise — telegraphic style is fine everywhere except the
+"Context for the implementer" section. Include:
 
 - **Assumptions** — every non-blocker open question, stated as the assumption you're proceeding on
   ("Assuming X until told otherwise"). Surface these first so they're easy to veto.
+- **Context for the implementer** — in full sentences, what your research found that a reader
+  starting cold would otherwise have to rediscover: the files that matter and why, with line
+  numbers; the existing pattern to copy; what you ruled out and why; surprises in the code.
 - Prerequisites (what must exist first)
 - Phase order (logical sequence of work)
 - Success criteria per phase — derived from the spec's exit criteria, so each phase's "done" rolls up
@@ -181,12 +192,12 @@ pick any of them.
 
 Then run the pick as its Step D says:
 
-- **Same model and effort as what is running right now** → implement inline. No subagent. Read
-  `spec.md` and `plan.md`, execute phase-by-phase, tick the checklist as you go. "Running right now"
-  is your own model ID and effort as your session reports them — not the frontmatter's pin, which
-  holds only if the command came first in the message and the whole run stayed in the invoking
-  turn. If you can't be sure of the effort, treat the pick as different and use a subagent.
-- **Anything else** → one `Agent` call with `subagent_type: general-purpose`, `model` set to the pick
+- **Same model as what is running right now** → implement inline, even if the effort differs. No
+  subagent. Read `spec.md` and `plan.md`, execute phase-by-phase, tick the checklist as you go.
+  "Running right now" is your own model ID as your session reports it, not the frontmatter's pin.
+  Run `echo $CLAUDE_EFFORT` to get your current effort; if it differs from the pick, or comes back
+  empty, say so in one line and carry on inline.
+- **A different model** → one `Agent` call with `subagent_type: general-purpose`, `model` set to the pick
   and `effort` set to the pick, as Step D describes.
 
 Subagent prompt, for every run — it starts cold, so the spec and plan have to carry everything it
@@ -246,7 +257,9 @@ database, a deployed environment, a real device someone else may be using — as
 
 If a subagent did the work (the implementer or a fan-out piece), check its report before you
 accept it: each exit-criterion line must name the command it ran and the key line of its output, and
-the changed files must match `git diff --stat`. Read, don't re-run. After a background run this
+the changed files must match `git diff --stat`. Then run each exit-criterion command once yourself,
+except slow end-to-end or UI suites, and report your own result; for those suites, say the evidence
+is the subagent's. For inline work, don't repeat checks that already ran. After a background run this
 check happens in the later turn, on whatever model that turn runs.
 
 Say where the result is, then:

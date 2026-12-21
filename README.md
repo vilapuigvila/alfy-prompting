@@ -25,8 +25,12 @@ effort that implement it.
 | `/alfy-prompting:high <task>` | Opus 5.5, `xhigh` effort | hard or high-stakes tasks |
 | `/alfy-prompting:max <task>` | Opus 5.5, `max` effort | the hardest, highest-stakes tasks |
 
-The effort above applies only to the spec and plan. Implementation runs at whatever you pick in the
-handoff.
+The effort above applies only to the spec and plan. Implementation runs on the
+model you pick in the handoff: a different model gets a subagent at the effort you pick; the same
+model continues inline at the session's current effort.
+
+Questions, reviews and investigations skip the spec, plan and implementation: you get a report and
+no files are written.
 
 The commands are slash-only (`disable-model-invocation: true`): Claude won't start them on its own.
 Type the command first in your message and attach files after it. Because the commands are
