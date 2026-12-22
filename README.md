@@ -65,7 +65,9 @@ Or, to try it locally: `/plugin marketplace add /path/to/alfy-prompting`.
   wait.
 - **Claude 5 models.** The commands pin `claude-opus-5-6` in their frontmatter, and the handoff
   offers Sonnet 5.6, Opus 5.6, Fable 5.2 and Haiku 5.5. If your plan or provider (Bedrock, Vertex, a
-  team policy) uses other model IDs, edit `model:` in `commands/*.md`.
+  team policy) uses other model IDs, edit `model:` in `commands/*.md`. Opus 5.6 also requires 30-day
+  data retention unless your organization is eligible to use it with zero data retention; if you
+  can't meet that, pin `claude-opus-5-5` instead.
 - **Your project's `CLAUDE.md` is the source of environment rules** — how to build, which test
   command to run, which simulator/container/database to use. The plugin carries none of that; put
   it in the project.

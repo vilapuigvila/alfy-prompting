@@ -150,8 +150,8 @@ Non-blockers carry forward untouched.
 ## Phase 3 — Planning
 
 Using the confirmed decisions in `spec.md` (blockers now resolved), produce
-`specs/<feature-slug>/plan.md`. Keep it concise — telegraphic style is fine everywhere except the
-"Context for the implementer" section. Include:
+`specs/<feature-slug>/plan.md`. Keep it concise, in plain sentences: the implementer may
+start with no other context. Include:
 
 - **Assumptions** — every non-blocker open question, stated as the assumption you're proceeding on
   ("Assuming X until told otherwise"). Surface these first so they're easy to veto.

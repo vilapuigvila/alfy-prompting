@@ -45,8 +45,8 @@ stronger one as the step-up.
 | Well-scoped coding: bug fix, feature iteration, feature built against a clear spec in an existing pattern | Sonnet 5.6 | `medium` (`high` if harder parts) |
 | Everyday engineering: multi-file or multi-PR feature, debugging, some judgment needed, or unsure | Opus 5.6 | `medium`, then `high` |
 | Computer-use or screenshot/vision-heavy loops (UI verification, UI test flows driven by the model) | Opus 5.6 | `medium` |
-| Major refactor, migration, architecture change, many subagents to lead, long unattended run | Fable 5.2 | `medium`, then `high` |
-| Opus 5.6 at `high` already fell short on this kind of task | Fable 5.2 | `medium` |
+| Major refactor, migration, architecture change, many subagents to lead, long unattended run | Fable 5.2 | `high` |
+| Opus 5.6 at `high` already fell short on this kind of task | Fable 5.2 | `high` |
 
 Rules that apply on top of the table:
 
@@ -64,9 +64,10 @@ Rules that apply on top of the table:
   when the plan is clear.
 - **Price.** Sonnet is the cheapest of the three, then Opus, then Fable (roughly 1× / 2× / 4× per
   token). Check current pricing; compare cost per finished task, not per token.
-- **Sensitive domains.** Security-heavy work (exploits, auth bypass) or biology can trip safety
+- **Sensitive domains.** Security-heavy work (exploits, auth bypass), biology, cryptography or
+  related maths research, and LLM development (such as pretraining research) can trip safety
   classifiers and silently fall back to an older model in Claude Code. Mention it if the plan is in
-  that area.
+  one of those areas.
 
 Output of this step: one **recommended** model and effort, a **cheaper** model and effort, and a
 **stronger** model and effort. Each is a pair.
