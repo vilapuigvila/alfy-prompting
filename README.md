@@ -21,9 +21,9 @@ effort that implement it.
 
 | Command | Spec & plan run on | Use for |
 |---|---|---|
-| `/alfy-prompting:medium <task>` | Opus 5.5, `medium` effort | everyday tasks |
-| `/alfy-prompting:high <task>` | Opus 5.5, `xhigh` effort | hard or high-stakes tasks |
-| `/alfy-prompting:max <task>` | Opus 5.5, `max` effort | the hardest, highest-stakes tasks |
+| `/alfy-prompting:medium <task>` | Opus 5.6, `medium` effort | everyday tasks |
+| `/alfy-prompting:high <task>` | Opus 5.6, `xhigh` effort | hard or high-stakes tasks |
+| `/alfy-prompting:max <task>` | Opus 5.6, `max` effort | the hardest, highest-stakes tasks |
 
 The effort above applies only to the spec and plan. Implementation runs on the
 model you pick in the handoff: a different model gets a subagent at the effort you pick; the same
@@ -63,8 +63,8 @@ Or, to try it locally: `/plugin marketplace add /path/to/alfy-prompting`.
   the report arrives when they finish (progress: `/tasks`). To make Claude wait instead, set
   `CLAUDE_CODE_FORK_SUBAGENT=0` in `settings.json` (it turns fork mode off everywhere) and ask it to
   wait.
-- **Claude 5 models.** The commands pin `claude-opus-5-5` in their frontmatter, and the handoff
-  offers Sonnet 5.5, Opus 5.5, Fable 5.2 and Haiku 5.5. If your plan or provider (Bedrock, Vertex, a
+- **Claude 5 models.** The commands pin `claude-opus-5-6` in their frontmatter, and the handoff
+  offers Sonnet 5.6, Opus 5.6, Fable 5.2 and Haiku 5.5. If your plan or provider (Bedrock, Vertex, a
   team policy) uses other model IDs, edit `model:` in `commands/*.md`.
 - **Your project's `CLAUDE.md` is the source of environment rules** — how to build, which test
   command to run, which simulator/container/database to use. The plugin carries none of that; put

@@ -27,7 +27,7 @@ guessing.
 | **Cost of a mistake** | Easy to see and revert, or subtle and expensive (data, money, release) |
 
 **A clear spec does not settle the choice.** Migrations and performance work can be fully specified
-and still need Opus 5.5, or Fable 5.2 if they are major. Judge the difficulty of the work, not the
+and still need Opus 5.6, or Fable 5.2 if they are major. Judge the difficulty of the work, not the
 quality of the document.
 
 If the documents still have open questions that change the work, don't recommend an implementation.
@@ -41,12 +41,12 @@ stronger one as the step-up.
 
 | Work | Model | Starting effort |
 |---|---|---|
-| Purely mechanical and fully checkable: renames, string/config edits, one file, exact steps, tests prove it | Sonnet 5.5 | `low` |
-| Well-scoped coding: bug fix, feature iteration, feature built against a clear spec in an existing pattern | Sonnet 5.5 | `medium` (`high` if harder parts) |
-| Everyday engineering: multi-file or multi-PR feature, debugging, some judgment needed, or unsure | Opus 5.5 | `medium`, then `high` |
-| Computer-use or screenshot/vision-heavy loops (UI verification, UI test flows driven by the model) | Opus 5.5 | `medium` |
+| Purely mechanical and fully checkable: renames, string/config edits, one file, exact steps, tests prove it | Sonnet 5.6 | `low` |
+| Well-scoped coding: bug fix, feature iteration, feature built against a clear spec in an existing pattern | Sonnet 5.6 | `medium` (`high` if harder parts) |
+| Everyday engineering: multi-file or multi-PR feature, debugging, some judgment needed, or unsure | Opus 5.6 | `medium`, then `high` |
+| Computer-use or screenshot/vision-heavy loops (UI verification, UI test flows driven by the model) | Opus 5.6 | `medium` |
 | Major refactor, migration, architecture change, many subagents to lead, long unattended run | Fable 5.2 | `medium`, then `high` |
-| Opus 5.5 at `high` already fell short on this kind of task | Fable 5.2 | `medium` |
+| Opus 5.6 at `high` already fell short on this kind of task | Fable 5.2 | `medium` |
 
 Rules that apply on top of the table:
 
@@ -76,7 +76,7 @@ Output of this step: one **recommended** model and effort, a **cheaper** model a
 Ask with `AskUserQuestion`, both questions in one call:
 
 - **Model** — header `Model`. Options: the recommended model first, labelled "<model> (Recommended)",
-  then the other two of Sonnet 5.5, Opus 5.5 and Fable 5.2, then Haiku 5.5 ("only for purely
+  then the other two of Sonnet 5.6, Opus 5.6 and Fable 5.2, then Haiku 5.5 ("only for purely
   mechanical, script-checked plans"). Each description gives one line on when it fits.
 - **Effort** — header `Effort`. Options: the recommended effort first, labelled "(Recommended)", then
   the other three of `low`, `medium`, `high` and `xhigh`. Each description is one line on what that

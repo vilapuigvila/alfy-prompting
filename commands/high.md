@@ -1,9 +1,9 @@
 ---
-model: claude-opus-5-5
+model: claude-opus-5-6
 effort: xhigh
 argument-hint: "<task>"
 disable-model-invocation: true
-description: "Spec interview → spec.md → plan.md → implement, for technical work in a code repo. Spec and plan on Opus 5.5 at xhigh effort (hard or high-stakes tasks); implementation at the model and effort you pick. Research first, interview only the gaps, spec built on job / why / guardrails / exit criteria, plain did/found/needs-you report."
+description: "Spec interview → spec.md → plan.md → implement, for technical work in a code repo. Spec and plan on Opus 5.6 at xhigh effort (hard or high-stakes tasks); implementation at the model and effort you pick. Research first, interview only the gaps, spec built on job / why / guardrails / exit criteria, plain did/found/needs-you report."
 ---
 # Spec & plan — xhigh effort
 
